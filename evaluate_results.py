@@ -35,7 +35,9 @@ for i, (idx, x) in enumerate(results.items()):
     all_times.append(x["time"])
 
 num_correct = sum(is_corrects)
-N = len(results) if args.k is None else args.k
+N = len(is_corrects)
+if N == 0:
+    argparser.error("No results to evaluate. Provide a nonempty results file and a positive --k.")
 
 print(f"Results")
 print(f"Raw: {num_correct} / {N} = {num_correct / N}")
